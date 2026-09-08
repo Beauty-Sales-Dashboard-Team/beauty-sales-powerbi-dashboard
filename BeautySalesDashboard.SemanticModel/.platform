@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "BeautySalesDashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8ee0d2f3-2232-4be1-8606-b6028b1ef996"
+  }
+}
