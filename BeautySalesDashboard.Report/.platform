@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "BeautySalesDashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3ea2e4a2-ae14-469b-967c-4bf69966df47"
+  }
+}
