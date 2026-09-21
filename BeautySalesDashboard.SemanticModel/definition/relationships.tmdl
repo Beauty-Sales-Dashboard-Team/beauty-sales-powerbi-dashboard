@@ -1,0 +1,4 @@
+relationship AutoDetected_79c29a9f-005d-410d-98d2-7e02560ea380
+	fromColumn: FactSales.Product
+	toColumn: DimProduct.Product
+

@@ -1,0 +1,145 @@
+table DimDate
+	lineageTag: 0aaccd10-cc55-4535-a923-eb244713097c
+	dataCategory: Time
+
+	measure 'Total Revenue' =
+			
+			SUM(FactSales[Amount ($)])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: a44528be-b149-42e7-873f-8dd67b91a9db
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Total Boxes Shipped' =
+			
+			SUM(FactSales[Boxes Shipped])
+		formatString: 0
+		lineageTag: 4365bf53-88d1-483d-8e23-8bb209c43d1a
+
+	measure 'Revenue Last Month' =
+			
+			CALCULATE(
+			    [Total Revenue],
+			    DATEADD(DimDate[Date], -1, MONTH)
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 7fd0c7d1-6c36-410d-99f8-caed68286a26
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Revenue Growth %' =
+			
+			VAR PreviousRevenue = [Revenue Last Month]
+			RETURN
+			    DIVIDE(
+			        [Total Revenue] - PreviousRevenue,
+			        PreviousRevenue
+			    )
+		lineageTag: 5a97d729-2e77-430b-ae81-84b7559ca7c0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Revenue per Box' =
+			
+			DIVIDE(
+			    [Total Revenue],
+			    [Total Boxes Shipped]
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 85e8b480-810c-4f39-970f-f065a05dd097
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Total Products' =
+			
+			DISTINCTCOUNT(FactSales[Product])
+		formatString: 0
+		lineageTag: e89b678e-157f-4ad8-8033-f3f4402624a2
+
+	measure 'Total Salespeople' =
+			
+			DISTINCTCOUNT(FactSales[Sales Person])
+		formatString: 0
+		lineageTag: 60fbacf4-f107-48f4-bbc3-3a97d7f49324
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: e9f13ba6-227d-43a8-b302-057ac7c00c1d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 7afb5028-e48a-4cfb-99f1-eae94df4104e
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: aac1d0c0-e586-4d2b-aac1-9ffbddef8a3a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		lineageTag: d5f0a2f7-e5d5-42f8-a32a-bae7a8d2cb2f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Name]
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: 6124579b-b772-475b-bd69-8aaac39b7f53
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week Number'
+		formatString: 0
+		lineageTag: 4bfe60b2-7746-44ae-a351-dbab69a427d1
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Week Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Name'
+		lineageTag: 4d07fec0-33ec-4ccd-b2aa-1cbb873e1851
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Day Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    CALENDAR(
+				        MIN(FactSales[Date]),
+				        MAX(FactSales[Date])
+				    ),
+				    "Year", YEAR([Date]),
+				    "Month Number", MONTH([Date]),
+				    "Month Name", FORMAT([Date], "MMMM"),
+				    "Quarter", "Q" & QUARTER([Date]),
+				    "Week Number", WEEKNUM([Date], 2),
+				    "Day Name", FORMAT([Date], "dddd")
+				)
+
+	annotation PBI_Id = a60c558801864d1eafe330a84bcc78e0
+

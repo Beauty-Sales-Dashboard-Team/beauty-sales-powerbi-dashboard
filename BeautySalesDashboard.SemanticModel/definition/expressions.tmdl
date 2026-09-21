@@ -1,0 +1,29 @@
+expression SimulatedSales =
+		let
+		    Source = Excel.Workbook(File.Contents("C:\Users\polla\OneDrive\Documents\GitHub\beauty-sales-powerbi-dashboard\Data\Simulated\beauty_sales_supplement.xlsx"), null, true),
+		    SimulatedSalesTable_Table = Source{[Item="SimulatedSalesTable",Kind="Table"]}[Data],
+		    #"Changed Type" = Table.TransformColumnTypes(SimulatedSalesTable_Table,{{"Sales Person", type text}, {"Country", type text}, {"Product", type text}, {"Date", Int64.Type}, {"Amount ($)", type number}, {"Boxes Shipped", Int64.Type}})
+		in
+		    #"Changed Type"
+	lineageTag: 1cfe7e07-3240-4d5f-8fe5-8b9eeb881a2b
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression RawCosmeticSales =
+		let
+		    Source = Csv.Document(File.Contents("C:\Users\polla\OneDrive\Documents\GitHub\beauty-sales-powerbi-dashboard\Data\Raw\cosmetics_sales_data.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Sales Person", type text}, {"Country", type text}, {"Product", type text}, {"Date", type date}, {"Amount ($)", type number}, {"Boxes Shipped", Int64.Type}}),
+		    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each ([Country] = "USA")),
+		    #"Changed Type1" = Table.TransformColumnTypes(#"Filtered Rows",{{"Amount ($)", Currency.Type}}),
+		    #"Filtered Rows1" = Table.SelectRows(#"Changed Type1", each true)
+		in
+		    #"Filtered Rows1"
+	lineageTag: d465b95b-c941-4494-9d04-6a964fbfca03
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
