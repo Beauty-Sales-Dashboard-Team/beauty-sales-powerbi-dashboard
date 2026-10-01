@@ -11,5 +11,11 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_ProTooling = ["DevMode"]
 
+annotation PBI_QueryOrder = ["RawCosmeticSales","SimulatedSales","DimProduct","FactSales"]
+
+ref table DimDate
+ref table DimProduct
+ref table FactSales
+
 ref cultureInfo en-US
 

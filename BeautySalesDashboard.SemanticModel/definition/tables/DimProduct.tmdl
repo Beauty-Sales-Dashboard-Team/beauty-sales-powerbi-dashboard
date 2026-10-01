@@ -1,0 +1,66 @@
+table DimProduct
+	lineageTag: 80111b92-5d5b-413c-acdd-6dcc9afc1e8a
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: ae89849d-69c6-45c2-aed2-edf05adc9bf5
+		summarizeBy: none
+		sourceColumn: Product ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: d6db721d-7fbd-448d-965c-700a8ac843b2
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: aaff0a0a-e5ec-4249-b1d9-896c2f1e7355
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: f5b46c0f-a483-4f3b-a592-0854dbb5792d
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcategory
+		dataType: string
+		lineageTag: bf8872ff-5151-4789-999c-c0264d742a68
+		summarizeBy: none
+		sourceColumn: Subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Origin'
+		dataType: string
+		lineageTag: a5b7af33-588f-4bf8-9bb9-b3b70d66c8e8
+		summarizeBy: none
+		sourceColumn: Data Origin
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\polla\OneDrive\Documents\GitHub\beauty-sales-powerbi-dashboard\Data\Simulated\beauty_sales_supplement.xlsx"), null, true),
+				    DimProductTable_Table = Source{[Item="DimProductTable",Kind="Table"]}[Data],
+				    #"Removed Duplicates" = Table.Distinct(DimProductTable_Table, {"Product"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Duplicates",{{"Product ID", type text}, {"Product", type text}, {"Brand", type text}, {"Category", type text}, {"Subcategory", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

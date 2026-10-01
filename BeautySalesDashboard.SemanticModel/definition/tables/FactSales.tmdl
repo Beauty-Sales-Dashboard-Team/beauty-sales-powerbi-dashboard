@@ -1,0 +1,68 @@
+table FactSales
+	lineageTag: 82de01fb-aea8-4c4a-80e9-8dc8cf9348a4
+
+	column 'Sales Person'
+		dataType: string
+		lineageTag: f3d4433e-f775-454a-a8cd-08bbab87b782
+		summarizeBy: none
+		sourceColumn: Sales Person
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 5fdb330b-5c6a-4e71-ab8d-e83fdc65855d
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: 5435d9ac-6d13-4691-bbfb-4bd9fc7f8d2a
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: string
+		lineageTag: a89a189b-3fd0-4429-bf72-64794831ba83
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Amount ($)'
+		dataType: double
+		lineageTag: 919d4923-6d7e-4448-8f0e-de96915a25cd
+		summarizeBy: sum
+		sourceColumn: Amount ($)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Boxes Shipped'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1582a8f7-a0de-4d5c-ac09-38a1fbfa877e
+		summarizeBy: sum
+		sourceColumn: Boxes Shipped
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactSales = m
+		mode: import
+		source =
+				let
+				    Source = Table.Combine({RawCosmeticSales, SimulatedSales})
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
