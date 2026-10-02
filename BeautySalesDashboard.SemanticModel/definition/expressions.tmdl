@@ -14,9 +14,14 @@ expression SimulatedSales =
 expression RawCosmeticSales =
 		let
 		    Source = Csv.Document(File.Contents("C:\Users\polla\OneDrive\Documents\GitHub\beauty-sales-powerbi-dashboard\Data\Raw\cosmetics_sales_data.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
-		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Sales Person", type text}, {"Country", type text}, {"Product", type text}, {"Date", type date}, {"Amount ($)", type number}, {"Boxes Shipped", Int64.Type}}),
-		    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each ([Country] = "USA")),
+		    #"Renamed Columns" = Table.RenameColumns(Source,{{"Column1", "Sales Person"}, {"Column2", "Country"}, {"Column3", "Product"}, {"Column4", "Date"}}),
+		    #"Changed Type2" = Table.TransformColumnTypes(#"Renamed Columns",{{"Date", type date}}),
+		    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type2",{{"Column5", "Amount ($)"}}),
+		    #"Changed Type3" = Table.TransformColumnTypes(#"Renamed Columns1",{{"Amount ($)", Currency.Type}}),
+		    #"Renamed Columns2" = Table.RenameColumns(#"Changed Type3",{{"Column6", "Boxes Shipped"}}),
+		    #"Changed Type4" = Table.TransformColumnTypes(#"Renamed Columns2",{{"Boxes Shipped", Int64.Type}}),
+		    #"Removed Errors" = Table.RemoveRowsWithErrors(#"Changed Type4", {"Boxes Shipped"}),
+		    #"Filtered Rows" = Table.SelectRows(#"Removed Errors", each ([Country] = "USA")),
 		    #"Changed Type1" = Table.TransformColumnTypes(#"Filtered Rows",{{"Amount ($)", Currency.Type}}),
 		    #"Filtered Rows1" = Table.SelectRows(#"Changed Type1", each true)
 		in

@@ -1,19 +1,79 @@
 table FactSales
 	lineageTag: 82de01fb-aea8-4c4a-80e9-8dc8cf9348a4
 
-	column 'Sales Person'
+	measure 'Transaction Count' =
+			
+			DISTINCTCOUNT(FactSales[Transaction ID])
+		formatString: 0
+		lineageTag: 02fd361f-65e5-4b3e-87ac-5be1fec9e6f5
+
+	measure UPT = ```
+			
+			DIVIDE(
+			    [Total Units Sold], 
+			    [Transaction Count],
+			    0
+			)
+			```
+		formatString: 0.00
+		lineageTag: b127f8c6-0117-4f8c-9b7b-3bc080fc40f3
+
+	measure 'Total Units Sold' =
+			
+			SUM(FactSales[Units Sold])
+		formatString: 0
+		lineageTag: 39c562e2-8eb6-4f03-8694-86c7a943da17
+
+		changedProperty = IsHidden
+
+	measure 'Average Ticket' =
+			
+			DIVIDE(
+			    [Total Revenue],
+			    [Transaction Count],
+			    0
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a478f662-bcbc-4e60-8107-28a627acffdf
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Previous Month Revenue' =
+			
+			CALCULATE(
+			    [Total Revenue],
+			    DATEADD(
+			        DimDate[Date],
+			        -1,
+			        MONTH
+			        )
+			)
+		lineageTag: a2289180-27c0-433b-88bb-5861187c3767
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gross Profit' =
+			
+			[Total Revenue] - SUM(FactSales[Cost Amount])
+		lineageTag: 19d4c458-c511-427e-a644-8917eed09fd0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Profit Margin %' =
+			
+			DIVIDE(
+			    [Gross Profit],
+			    [Total Revenue],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9fb8fd5b-19bc-4e6d-83ef-c32f82d0bfc8
+
+	column az
 		dataType: string
 		lineageTag: f3d4433e-f775-454a-a8cd-08bbab87b782
 		summarizeBy: none
-		sourceColumn: Sales Person
-
-		annotation SummarizationSetBy = Automatic
-
-	column Country
-		dataType: string
-		lineageTag: 5fdb330b-5c6a-4e71-ab8d-e83fdc65855d
-		summarizeBy: none
-		sourceColumn: Country
+		sourceColumn: az
 
 		annotation SummarizationSetBy = Automatic
 
@@ -26,12 +86,15 @@ table FactSales
 		annotation SummarizationSetBy = Automatic
 
 	column Date
-		dataType: string
+		dataType: dateTime
+		formatString: Long Date
 		lineageTag: a89a189b-3fd0-4429-bf72-64794831ba83
 		summarizeBy: none
 		sourceColumn: Date
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column 'Amount ($)'
 		dataType: double
@@ -45,22 +108,71 @@ table FactSales
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column 'Boxes Shipped'
-		dataType: int64
-		formatString: 0
-		lineageTag: 1582a8f7-a0de-4d5c-ac09-38a1fbfa877e
-		summarizeBy: sum
-		sourceColumn: Boxes Shipped
+	column 'Store Location'
+		dataType: string
+		lineageTag: 96aee4a4-5dbc-45d9-9919-4862182e1e5d
+		summarizeBy: none
+		sourceColumn: Store Location
 
 		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a10abc4-ccfc-4590-a588-1c12fac9178b
+		summarizeBy: count
+		sourceColumn: Transaction ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Units Sold'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c120ea4-bccc-411b-af3f-fd8b7860263c
+		summarizeBy: sum
+		sourceColumn: Units Sold
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Amount'
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 23b242cc-3859-4a92-8220-12d94d2f79cb
+		summarizeBy: sum
+		sourceColumn: Cost Amount
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
 	partition FactSales = m
 		mode: import
 		source =
 				let
-				    Source = Table.Combine({RawCosmeticSales, SimulatedSales})
+				    Source = Table.Combine({RawCosmeticSales, SimulatedSales}),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Boxes Shipped"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"Country", "Store Location"}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Renamed Columns", "Index", 1, 1, Int64.Type),
+				    #"Added Custom" = Table.AddColumn(#"Added Index", "Store Location.1", each if Number.Mod([Index], 4) = 1 then "Rome, GA"
+				else if Number.Mod([Index], 4) = 2 then "Cartersville, GA"
+				else if Number.Mod([Index], 4) = 3 then "Dalton, GA"
+				else "Kennesaw, GA"),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Added Custom",{"Store Location", "Index"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns1",{{"Store Location.1", "Store Location"}}),
+				    #"Added Index1" = Table.AddIndexColumn(#"Renamed Columns1", "Index", 0, 1, Int64.Type),
+				    #"Added Index2" = Table.AddIndexColumn(#"Added Index1", "Index.1", 1, 1, Int64.Type),
+				    #"Removed Columns2" = Table.RemoveColumns(#"Added Index2",{"Index"}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Removed Columns2",{{"Index.1", "Transaction ID"}}),
+				    #"Added Custom1" = Table.AddColumn(#"Renamed Columns2", "Units Sold", each Number.Mod([Transaction ID] - 1, 4) + 1),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Added Custom1",{{"Sales Person", "az"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns3",{{"Date", type date}}),
+				    #"Added Custom2" = Table.AddColumn(#"Changed Type", "Cost Amount", each [#"Amount ($)"] * 0.60)
 				in
-				    Source
+				    #"Added Custom2"
 
 	annotation PBI_NavigationStepName = Navigation
 

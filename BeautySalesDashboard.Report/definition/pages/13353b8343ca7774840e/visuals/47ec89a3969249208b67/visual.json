@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "47ec89a3969249208b67",
   "position": {
-    "x": 1000.9556313993173,
-    "y": 109.76109215017064,
-    "z": 1,
+    "x": 1520,
+    "y": 696,
+    "z": 1000,
     "height": 381.70648464163821,
     "width": 299.79522184300339,
-    "tabOrder": 1
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "listSlicer",
@@ -68,7 +68,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Makeup'"
+                                "Value": "'Skincare'"
                               }
                             }
                           ]
@@ -84,23 +84,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "307314674ed200cd2088",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimProduct"
-              }
-            },
-            "Property": "Category"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }
