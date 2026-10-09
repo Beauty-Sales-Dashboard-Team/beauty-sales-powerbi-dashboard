@@ -14,6 +14,7 @@ expression SimulatedSales =
 expression RawCosmeticSales =
 		let
 		    Source = Csv.Document(File.Contents("C:\Users\tinas\Documents\beauty-sales-powerbi-dashboard\Data\Raw\cosmetics_sales_data.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    Source = Csv.Document(File.Contents("C:\Users\polla\OneDrive\Documents\GitHub\beauty-sales-powerbi-dashboard\Data\Raw\cosmetics_sales_data.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
 		    #"Renamed Columns" = Table.RenameColumns(Source,{{"Column1", "Sales Person"}, {"Column2", "Country"}, {"Column3", "Product"}, {"Column4", "Date"}}),
 		    #"Changed Type2" = Table.TransformColumnTypes(#"Renamed Columns",{{"Date", type date}}),
 		    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type2",{{"Column5", "Amount ($)"}}),

@@ -5,16 +5,10 @@ table DimDate
 	measure 'Total Revenue' =
 			
 			SUM(FactSales[Amount ($)])
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: a44528be-b149-42e7-873f-8dd67b91a9db
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
-
-	measure 'Total Boxes Shipped' =
-			
-			SUM(FactSales[Boxes Shipped])
-		formatString: 0
-		lineageTag: 4365bf53-88d1-483d-8e23-8bb209c43d1a
 
 	measure 'Revenue Last Month' =
 			
@@ -22,7 +16,7 @@ table DimDate
 			    [Total Revenue],
 			    DATEADD(DimDate[Date], -1, MONTH)
 			)
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: 7fd0c7d1-6c36-410d-99f8-caed68286a26
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
@@ -35,20 +29,8 @@ table DimDate
 			        [Total Revenue] - PreviousRevenue,
 			        PreviousRevenue
 			    )
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 5a97d729-2e77-430b-ae81-84b7559ca7c0
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Average Revenue per Box' =
-			
-			DIVIDE(
-			    [Total Revenue],
-			    [Total Boxes Shipped]
-			)
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
-		lineageTag: 85e8b480-810c-4f39-970f-f065a05dd097
-
-		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
 	measure 'Total Products' =
 			
@@ -58,13 +40,13 @@ table DimDate
 
 	measure 'Total Salespeople' =
 			
-			DISTINCTCOUNT(FactSales[Sales Person])
+			DISTINCTCOUNT(FactSales[az])
 		formatString: 0
 		lineageTag: 60fbacf4-f107-48f4-bbc3-3a97d7f49324
 
 	column Date
 		isKey
-		formatString: General Date
+		formatString: Long Date
 		lineageTag: e9f13ba6-227d-43a8-b302-057ac7c00c1d
 		summarizeBy: none
 		isNameInferred
@@ -72,10 +54,12 @@ table DimDate
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column Year
 		formatString: 0
 		lineageTag: 7afb5028-e48a-4cfb-99f1-eae94df4104e
-		summarizeBy: sum
+		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Year]
 
@@ -84,7 +68,7 @@ table DimDate
 	column 'Month Number'
 		formatString: 0
 		lineageTag: aac1d0c0-e586-4d2b-aac1-9ffbddef8a3a
-		summarizeBy: sum
+		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Month Number]
 
@@ -110,7 +94,7 @@ table DimDate
 	column 'Week Number'
 		formatString: 0
 		lineageTag: 4bfe60b2-7746-44ae-a351-dbab69a427d1
-		summarizeBy: sum
+		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Week Number]
 

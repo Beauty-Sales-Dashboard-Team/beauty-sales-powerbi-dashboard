@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "60a01ad65b387a473c14",
   "position": {
     "x": 480,
@@ -61,25 +61,6 @@
               },
               "queryRef": "Sum(FactSales.Amount ($))",
               "nativeQueryRef": "Sum of Amount ($)"
-            },
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "FactSales"
-                        }
-                      },
-                      "Property": "Boxes Shipped"
-                    }
-                  },
-                  "Function": 0
-                }
-              },
-              "queryRef": "Sum(FactSales.Boxes Shipped)",
-              "nativeQueryRef": "Sum of Boxes Shipped"
             }
           ]
         }
