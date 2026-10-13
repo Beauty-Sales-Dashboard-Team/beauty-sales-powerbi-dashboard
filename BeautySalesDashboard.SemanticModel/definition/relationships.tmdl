@@ -2,3 +2,7 @@ relationship AutoDetected_79c29a9f-005d-410d-98d2-7e02560ea380
 	fromColumn: FactSales.Product
 	toColumn: DimProduct.Product
 
+relationship a13505c2-2065-db5d-4bf7-1c1133f9b102
+	fromColumn: FactSales.Date
+	toColumn: DimDate.Date
+
