@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "4ee8164368054517c57f",
   "position": {
-    "x": 48,
-    "y": 752,
-    "z": 29000,
+    "x": 80,
+    "y": 784,
+    "z": 20000,
     "height": 64,
     "width": 352,
-    "tabOrder": 27000
+    "tabOrder": 16000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Product & Brand Performance",
+                    "value": "Revenue By Region",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "18pt"

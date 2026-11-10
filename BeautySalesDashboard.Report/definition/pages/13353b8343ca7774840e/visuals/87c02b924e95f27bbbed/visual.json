@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "87c02b924e95f27bbbed",
   "position": {
-    "x": 816,
-    "y": 752,
-    "z": 30000,
+    "x": 1104,
+    "y": 784,
+    "z": 21000,
     "height": 64,
     "width": 256,
-    "tabOrder": 28000
+    "tabOrder": 17000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Sales by Region",
+                    "value": "Sales By Category",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "18pt"

@@ -4,7 +4,7 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 0,
+        "x": 382.39999389648438,
         "y": 0
       },
       "nodes": [
@@ -46,6 +46,19 @@
             "width": 234
           },
           "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1082,
+            "y": 108
+          },
+          "nodeIndex": "Revenue Time Range",
+          "nodeLineageTag": "ca6a37b7-d661-4329-87c2-cdb2508cbcfa",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

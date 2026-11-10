@@ -1,0 +1,50 @@
+table 'Revenue Time Range'
+	lineageTag: ca6a37b7-d661-4329-87c2-cdb2508cbcfa
+
+	column 'Revenue Time Range'
+		lineageTag: 33c7ba17-fdc7-4409-850e-e699e7193568
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Revenue Time Range Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Revenue Time Range Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Revenue Time Range Fields'
+		isHidden
+		lineageTag: a80290cc-6cd3-4eee-964c-895c5d8b1531
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Revenue Time Range Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Revenue Time Range Order'
+		isHidden
+		formatString: 0
+		lineageTag: afa1f866-f8cb-4870-8cd5-c875f7943c6d
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Revenue Time Range' = calculated
+		mode: import
+		source =
+				{
+				    ("Quarter", NAMEOF('DimDate'[Quarter]), 1),
+				    ("Month", NAMEOF('DimDate'[Month Name]), 2),
+				    ("Week", NAMEOF('DimDate'[Week Start]), 3),
+				    ("Day", NAMEOF('DimDate'[Day Label]), 4)
+				}
+
+	annotation PBI_Id = 8902cfeb15054094930f21e3ee7245ad
+
