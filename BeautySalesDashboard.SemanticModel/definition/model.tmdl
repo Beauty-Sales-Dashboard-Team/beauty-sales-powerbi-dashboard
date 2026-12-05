@@ -17,6 +17,7 @@ ref table DimDate
 ref table DimProduct
 ref table FactSales
 ref table 'Revenue Time Range'
+ref table 'Time Granularity  2'
 
 ref cultureInfo en-US
 

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
   "themeCollection": {
     "baseTheme": {
       "name": "CY26SU08",
@@ -11,9 +11,9 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "Beauty_6923445367671526.json",
+      "name": "Beauty_8660328538882942.json",
       "reportVersionAtImport": {
-        "visual": "2.12.0",
+        "visual": "2.15.0",
         "report": "3.4.0",
         "page": "2.3.1"
       },
@@ -40,7 +40,7 @@
           "expanded": {
             "expr": {
               "Literal": {
-                "Value": "false"
+                "Value": "true"
               }
             }
           }
@@ -65,8 +65,8 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "Beauty_6923445367671526.json",
-          "path": "Beauty_6923445367671526.json",
+          "name": "Beauty_8660328538882942.json",
+          "path": "Beauty_8660328538882942.json",
           "type": "CustomTheme"
         }
       ]
@@ -78,7 +78,7 @@
     "defaultDrillFilterOtherVisuals": true,
     "allowChangeFilterTypes": true,
     "useEnhancedTooltips": true,
-    "filterPaneHiddenInEditMode": true,
     "useDefaultAggregateDisplayName": true
-  }
+  },
+  "linguisticSchemaSyncVersion": 2
 }

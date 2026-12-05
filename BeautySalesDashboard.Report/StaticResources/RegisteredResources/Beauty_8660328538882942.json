@@ -1,14 +1,14 @@
 {
   "name": "Beauty ",
   "dataColors": [
-    "#590D22",
-    "#800F2F",
-    "#A4133C",
-    "#C9184A",
-    "#FF4D6D",
-    "#FF758F",
-    "#FF8FA3",
-    "#FFB3C1",
+    "#AD5274",
+    "#C7809A",
+    "#926582",
+    "#D5A3B0",
+    "#A38AAF",
+    "#D8B8C7",
+    "#B97585",
+    "#786479",
     "#3599B8",
     "#DFBFBF",
     "#4AC5BB",
@@ -485,5 +485,18 @@
   "foreground": "#590D22",
   "foregroundNeutralSecondary": "#A4133C",
   "backgroundLight": "#FF4D6D",
-  "foregroundNeutralTertiary": "#FF8FA3"
+  "foregroundNeutralTertiary": "#FF8FA3",
+  "visualStyles": {
+    "cardVisual": {
+      "*": {
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ]
+      }
+    }
+  },
+  "maximum": "#57293a",
+  "minimum": "#57293a"
 }

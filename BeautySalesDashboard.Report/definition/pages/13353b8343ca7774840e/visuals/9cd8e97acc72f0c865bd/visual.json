@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "9cd8e97acc72f0c865bd",
   "position": {
     "x": 304,
@@ -68,7 +68,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'''DimDate''[Day Label]'"
+                                "Value": "'''DimDate''[Month Name]'"
                               }
                             }
                           ]
@@ -96,7 +96,7 @@
                                 "0": [
                                   {
                                     "Literal": {
-                                      "Value": "'''DimDate''[Day Label]'"
+                                      "Value": "'''DimDate''[Month Name]'"
                                     }
                                   }
                                 ]
@@ -120,7 +120,7 @@
                         },
                         "valueMap": [
                           {
-                            "0": "Day"
+                            "0": "Month"
                           }
                         ]
                       }

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e774542e00a059c1a80a",
   "position": {
     "x": 0,
@@ -23,7 +23,7 @@
                       "Entity": "FactSales"
                     }
                   },
-                  "Property": "az"
+                  "Property": "Sales Rep."
                 }
               },
               "queryRef": "FactSales.Sales Person",

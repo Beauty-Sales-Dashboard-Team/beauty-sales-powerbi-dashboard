@@ -5,6 +5,11 @@
   "displayOption": "FitToPage",
   "height": 1080,
   "width": 1920,
+  "pageBinding": {
+    "name": "7436f39222940878e3a2",
+    "type": "Default",
+    "parameters": []
+  },
   "objects": {
     "outspace": [
       {

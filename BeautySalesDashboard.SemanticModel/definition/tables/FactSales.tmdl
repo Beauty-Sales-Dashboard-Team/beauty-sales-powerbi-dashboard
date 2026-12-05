@@ -69,11 +69,139 @@ table FactSales
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 9fb8fd5b-19bc-4e6d-83ef-c32f82d0bfc8
 
-	column az
+	measure 'Active Sales Reps' =
+			
+			DISTINCTCOUNT (FactSales[Sales Rep.])
+		formatString: 0
+		lineageTag: 488c5c9d-5f70-4f75-90b5-6546116a5a34
+
+	measure 'Top Sales Rep' = ```
+			
+			VAR TopRep = 
+			    TOPN(
+			        1, 
+			        VALUES(FactSales[Sales Rep.]),
+			        [Total Revenue], DESC, 
+			        FactSales[Sales Rep.], ASC
+			    )
+			RETURN
+			    CONCATENATEX(
+			        TopRep,
+			        FactSales[Sales Rep.], 
+			        ", "
+			    )
+			```
+		lineageTag: 774a67fd-2c2d-48e2-8f3a-fa84e613f2b1
+
+	measure 'Profit Margin' = ```
+			
+			DIVIDE(
+			    [Total Revenue] - SUM(FactSales[Cost Amount]),
+			    [Total Revenue], 
+			    0
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 23bc5161-0977-495d-86ab-f9ce55ccda7a
+
+	measure 'Top Region' =
+			
+			VAR TopRegion =
+			    TOPN(
+			        1,
+			        VALUES(FactSales[Region]),
+			        [Total Revenue], DESC,
+			        FactSales[Region], ASC
+			    )
+			RETURN
+			    CONCATENATEX(TopRegion, FactSales[Region], ", ")
+		lineageTag: d7e7c68b-dbca-47c6-92b3-e5cd9bdc9680
+
+	measure 'Top Store' =
+			
+			VAR TopStore =
+			    TOPN(
+			        1,
+			        VALUES(FactSales[Store Location]),
+			        [Total Revenue], DESC,
+			        FactSales[Store Location], ASC
+			    )
+			RETURN
+			    CONCATENATEX(
+			        TopStore,
+			        FactSales[Store Location],
+			        ", "
+			    )
+		lineageTag: e0d79bb2-04e6-4206-b808-0d2f6a7edc5e
+
+	measure 'Active Stores' =
+			
+			DISTINCTCOUNT(FactSales[Store Location])
+		formatString: 0
+		lineageTag: 0f961f6e-183f-46df-abb7-8133734f38b9
+
+	measure 'Regions Covered' =
+			
+			DISTINCTCOUNT(FactSales[Region])
+		formatString: 0
+		lineageTag: 70188779-9e4a-4c69-99ef-cb0830fbb79f
+
+	measure 'Top Product' =
+			
+			VAR TopItem =
+			    TOPN(
+			        1,
+			        VALUES(DimProduct[Product]),
+			        [Total Revenue], DESC,
+			        DimProduct[Product], ASC
+			    )
+			RETURN
+			    CONCATENATEX(
+			        TopItem,
+			        DimProduct[Product],
+			        ", "
+			    )
+		lineageTag: f613be4a-165b-4a49-8c4b-f4bedee26cdc
+
+	measure 'Top Brand' =
+			
+			VAR TopBrandTable =
+			    TOPN(
+			        1,
+			        VALUES(DimProduct[Brand]),
+			        [Total Revenue], DESC,
+			        DimProduct[Brand], ASC
+			    )
+			RETURN
+			    CONCATENATEX(
+			        TopBrandTable,
+			        DimProduct[Brand],
+			        ", "
+			    )
+		lineageTag: 09531c1f-e19a-4579-a6e3-2b0773fabcab
+
+	measure 'Top Category' =
+			
+			VAR TopCat =
+			    TOPN(
+			        1,
+			        VALUES(DimProduct[Category]),
+			        [Total Revenue], DESC,
+			        DimProduct[Category], ASC
+			    )
+			RETURN
+			    CONCATENATEX(
+			        TopCat,
+			        DimProduct[Category],
+			        ", "
+			    )
+		lineageTag: d6bb9aa1-45fe-4e43-8c2f-d09658166db8
+
+	column 'Sales Rep.'
 		dataType: string
 		lineageTag: f3d4433e-f775-454a-a8cd-08bbab87b782
 		summarizeBy: none
-		sourceColumn: az
+		sourceColumn: Sales Rep.
 
 		annotation SummarizationSetBy = Automatic
 
@@ -149,6 +277,14 @@ table FactSales
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
+	column Region
+		dataType: string
+		lineageTag: 1b02a7af-dd56-4309-9980-10104dfd7b06
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
 	partition FactSales = m
 		mode: import
 		source =
@@ -170,9 +306,11 @@ table FactSales
 				    #"Added Custom1" = Table.AddColumn(#"Renamed Columns2", "Units Sold", each Number.Mod([Transaction ID] - 1, 4) + 1),
 				    #"Renamed Columns3" = Table.RenameColumns(#"Added Custom1",{{"Sales Person", "az"}}),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns3",{{"Date", type date}}),
-				    #"Added Custom2" = Table.AddColumn(#"Changed Type", "Cost Amount", each [#"Amount ($)"] * 0.60)
+				    #"Added Custom2" = Table.AddColumn(#"Changed Type", "Cost Amount", each [#"Amount ($)"] * 0.60),
+				    #"Added Conditional Column" = Table.AddColumn(#"Added Custom2", "Region", each if [Store Location] = "Rome, GA" then "Northwest Georgia " else if [Store Location] = "Dalton, GA" then "Northwest Georgia" else if [Store Location] = "Cartersville, GA" then "North Metro" else if [Store Location] = "Kennesaw, GA" then "North Metro " else "Unassigned "),
+				    #"Renamed Columns4" = Table.RenameColumns(#"Added Conditional Column",{{"az", "Sales Rep."}})
 				in
-				    #"Added Custom2"
+				    #"Renamed Columns4"
 
 	annotation PBI_NavigationStepName = Navigation
 

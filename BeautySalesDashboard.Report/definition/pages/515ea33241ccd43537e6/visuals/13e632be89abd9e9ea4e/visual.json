@@ -1,9 +1,9 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "13e632be89abd9e9ea4e",
   "position": {
-    "x": 1376,
-    "y": 720,
+    "x": 1553.4975369458127,
+    "y": 719.55665024630537,
     "z": 31000,
     "height": 64,
     "width": 176,
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Top Sales Rep",
+                    "value": "Top Category",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "16pt"

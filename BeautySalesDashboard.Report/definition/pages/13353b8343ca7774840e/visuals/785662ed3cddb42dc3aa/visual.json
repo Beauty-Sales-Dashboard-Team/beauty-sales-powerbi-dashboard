@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "785662ed3cddb42dc3aa",
   "position": {
     "x": 64,
@@ -23,13 +23,13 @@
                       "Entity": "DimDate"
                     }
                   },
-                  "Property": "Day Label"
+                  "Property": "Month Name"
                 }
               },
-              "queryRef": "DimDate.Day Label",
-              "nativeQueryRef": "Day",
+              "queryRef": "DimDate.Month Name",
+              "nativeQueryRef": "Month",
               "active": true,
-              "displayName": "Day"
+              "displayName": "Month"
             }
           ],
           "fieldParameters": [
