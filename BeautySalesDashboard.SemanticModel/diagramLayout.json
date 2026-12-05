@@ -36,8 +36,8 @@
         },
         {
           "location": {
-            "x": 741,
-            "y": 0
+            "x": 798,
+            "y": 9
           },
           "nodeIndex": "DimProduct",
           "nodeLineageTag": "80111b92-5d5b-413c-acdd-6dcc9afc1e8a",
@@ -46,10 +46,36 @@
             "width": 234
           },
           "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1082,
+            "y": 108
+          },
+          "nodeIndex": "Revenue Time Range",
+          "nodeLineageTag": "ca6a37b7-d661-4329-87c2-cdb2508cbcfa",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1650,
+            "y": 108
+          },
+          "nodeIndex": "Time Granularity  2",
+          "nodeLineageTag": "dd4b4ceb-6bee-4a8b-8b95-f4c33ba03229",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",
-      "zoomValue": 100,
+      "zoomValue": 92.447916666666657,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

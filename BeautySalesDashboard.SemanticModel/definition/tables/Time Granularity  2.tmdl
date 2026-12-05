@@ -1,0 +1,50 @@
+table 'Time Granularity  2'
+	lineageTag: dd4b4ceb-6bee-4a8b-8b95-f4c33ba03229
+
+	column 'Time Granularity'
+		lineageTag: 90836a6a-a0e5-48ed-b25e-3ac11a31d23a
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Time Granularity  Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Time Granularity  Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Time Granularity  Fields'
+		isHidden
+		lineageTag: b13f261d-e361-40fe-89c5-a1d3845a84fd
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Time Granularity  Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Time Granularity  Order'
+		isHidden
+		formatString: 0
+		lineageTag: d6787a4a-b5a0-4a3d-8f41-c56410014829
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Time Granularity  2' = calculated
+		mode: import
+		source =
+				{
+				    ("Day", NAMEOF('DimDate'[Date]), 0),
+				    ("Week ", NAMEOF('DimDate'[Week Start]), 1),
+				    ("Month", NAMEOF('DimDate'[Month Name]), 2),
+				    ("Year", NAMEOF('DimDate'[Year]), 3)
+				}
+
+	annotation PBI_Id = aaf4d9c8eade46329ac49d32c7ea7ea0
+

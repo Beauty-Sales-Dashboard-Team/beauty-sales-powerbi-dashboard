@@ -40,7 +40,7 @@ table DimDate
 
 	measure 'Total Salespeople' =
 			
-			DISTINCTCOUNT(FactSales[az])
+			DISTINCTCOUNT(FactSales[Sales Rep.])
 		formatString: 0
 		lineageTag: 60fbacf4-f107-48f4-bbc3-3a97d7f49324
 
@@ -107,6 +107,60 @@ table DimDate
 		sourceColumn: [Day Name]
 
 		annotation SummarizationSetBy = Automatic
+
+	column 'Week Start' = DimDate[Date] - WEEKDAY(DimDate[Date], 2) + 1
+		formatString: General Date
+		lineageTag: c392bbe6-7d63-4994-97e3-7b20278b46b2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Label' = FORMAT(DimDate[Date], "ddd, MMM d")
+		lineageTag: 171c6c79-8f8b-473b-8057-304f25d3f085
+		summarizeBy: none
+		sortByColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year-Month = FORMAT(DimDate[Date], "MMM yyyy")
+		lineageTag: d22044cb-b0da-4d09-b862-e2345cd7ab15
+		summarizeBy: none
+		sortByColumn: 'Month Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Sort' =
+			
+			YEAR(DimDate[Date]) * 100 +
+			MONTH(DimDate[Date])
+		formatString: 0
+		lineageTag: abe4b29a-b015-46b9-a014-a47d2e8cf150
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Revenue Date Hierarchy'
+		lineageTag: 4d5c346b-39ad-40fe-b11a-fabbef479816
+
+		level Year
+			lineageTag: bc944263-1a60-49eb-80b5-abd575e43c76
+			column: Year
+
+		level Quarter
+			lineageTag: b8ba2ffa-18d8-4a88-8af7-941e8dcba11a
+			column: Quarter
+
+		level 'Month Name'
+			lineageTag: 13959fc6-149f-4015-9781-9172418b9923
+			column: 'Month Name'
+
+		level 'Week Start'
+			lineageTag: ed001c32-c0ac-4abe-b148-0bbf231a0535
+			column: 'Week Start'
+
+		level 'Day Label'
+			lineageTag: aba8620c-679e-4125-a634-b995ce225e9f
+			column: 'Day Label'
 
 	partition DimDate = calculated
 		mode: import

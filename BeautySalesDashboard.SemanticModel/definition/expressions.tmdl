@@ -1,10 +1,11 @@
 expression SimulatedSales =
 		let
-		    Source = Excel.Workbook(File.Contents("C:\Users\polla\OneDrive\Documents\GitHub\beauty-sales-powerbi-dashboard\Data\Simulated\beauty_sales_supplement.xlsx"), null, true),
+		    Source = Excel.Workbook(File.Contents("C:\Users\polla\OneDrive\Documents\GitHub\beauty-sales-powerbi-dashboard\Data\Simulated\beauty_sales_supplement (3).xlsx"), null, true),
 		    SimulatedSalesTable_Table = Source{[Item="SimulatedSalesTable",Kind="Table"]}[Data],
-		    #"Changed Type" = Table.TransformColumnTypes(SimulatedSalesTable_Table,{{"Sales Person", type text}, {"Country", type text}, {"Product", type text}, {"Date", Int64.Type}, {"Amount ($)", type number}, {"Boxes Shipped", Int64.Type}})
+		    #"Changed Type" = Table.TransformColumnTypes(SimulatedSalesTable_Table,{{"Sales Person", type text}, {"Country", type text}, {"Product", type text}, {"Amount ($)", type number}, {"Boxes Shipped", Int64.Type}}),
+		    #"Fixed Date" = Table.TransformColumns(#"Changed Type", {{"Date", each Date.From(_), type date}})
 		in
-		    #"Changed Type"
+		    #"Fixed Date"
 	lineageTag: 1cfe7e07-3240-4d5f-8fe5-8b9eeb881a2b
 
 	annotation PBI_NavigationStepName = Navigation

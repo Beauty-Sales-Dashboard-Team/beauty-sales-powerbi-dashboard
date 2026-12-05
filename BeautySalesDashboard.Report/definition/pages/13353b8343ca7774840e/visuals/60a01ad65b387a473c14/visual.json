@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "60a01ad65b387a473c14",
   "position": {
     "x": 480,
@@ -84,5 +84,6 @@
       }
     },
     "drillFilterOtherVisuals": true
-  }
+  },
+  "isHidden": true
 }

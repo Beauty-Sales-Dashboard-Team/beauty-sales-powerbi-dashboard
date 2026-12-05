@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e774542e00a059c1a80a",
   "position": {
     "x": 0,
@@ -23,7 +23,7 @@
                       "Entity": "FactSales"
                     }
                   },
-                  "Property": "az"
+                  "Property": "Sales Rep."
                 }
               },
               "queryRef": "FactSales.Sales Person",
@@ -122,76 +122,6 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "2bed75f4dee87e2017cb",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "FactSales"
-              }
-            },
-            "Property": "az"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "ebba6fb2204abb60cd01",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "FactSales"
-              }
-            },
-            "Property": "Transaction Count"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "cecf7ef5bd2d376e3cce",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "FactSales"
-              }
-            },
-            "Property": "UPT"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "8cabe6a4c6079e767e04",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "FactSales"
-              }
-            },
-            "Property": "Average Ticket"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "3e1d7804a3765d08b003",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimDate"
-              }
-            },
-            "Property": "Total Revenue"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
         "name": "e2cb9995a0decbc95563",
         "field": {
           "Column": {
@@ -243,20 +173,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "90716a8a62b908eea1ee",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimDate"
-              }
-            },
-            "Property": "Month Name"
-          }
-        },
-        "type": "Categorical"
       }
     ]
   }
