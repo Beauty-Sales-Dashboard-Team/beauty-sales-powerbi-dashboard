@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "95b0d206ef49c50ba953",
   "position": {
     "x": 1488,
@@ -21,8 +21,8 @@
                   {
                     "value": "Gross Profit",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "18pt"
+                      "fontWeight": "bold",
+                      "fontSize": "20pt"
                     }
                   }
                 ]

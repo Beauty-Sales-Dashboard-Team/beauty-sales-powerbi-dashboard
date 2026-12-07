@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e37676d6ba8ae7ac92a0",
   "position": {
-    "x": 544,
+    "x": 528,
     "y": 176,
     "z": 14000,
-    "height": 48.000000000000007,
-    "width": 192.00000000000003,
+    "height": 48,
+    "width": 272,
     "tabOrder": 9000
   },
   "visual": {
@@ -21,8 +21,8 @@
                   {
                     "value": "Total Units Sold",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "18pt"
+                      "fontWeight": "bold",
+                      "fontSize": "20pt"
                     }
                   }
                 ]

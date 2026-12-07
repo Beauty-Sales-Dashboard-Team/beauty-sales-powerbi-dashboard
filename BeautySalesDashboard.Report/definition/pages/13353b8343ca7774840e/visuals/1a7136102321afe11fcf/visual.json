@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "1a7136102321afe11fcf",
   "position": {
     "x": 80,
     "y": 432,
     "z": 19000,
-    "height": 64,
-    "width": 256,
+    "height": 48,
+    "width": 272,
     "tabOrder": 15000
   },
   "visual": {
@@ -21,8 +21,9 @@
                   {
                     "value": "Revenue Over Time",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "18pt"
+                      "fontWeight": "bold",
+                      "fontSize": "20pt",
+                      "color": "#333333"
                     }
                   }
                 ]

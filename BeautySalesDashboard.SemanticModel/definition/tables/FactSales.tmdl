@@ -55,9 +55,10 @@ table FactSales
 	measure 'Gross Profit' =
 			
 			[Total Revenue] - SUM(FactSales[Cost Amount])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: 19d4c458-c511-427e-a644-8917eed09fd0
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
 	measure 'Profit Margin %' =
 			
@@ -146,35 +147,43 @@ table FactSales
 		formatString: 0
 		lineageTag: 70188779-9e4a-4c69-99ef-cb0830fbb79f
 
-	measure 'Top Product' =
+	measure 'Top Product by Revenue' =
 			
-			VAR TopItem =
+			VAR TopProduct =
 			    TOPN(
 			        1,
-			        VALUES(DimProduct[Product]),
+			        FILTER(
+			            VALUES(FactSales[Product]),
+			            NOT ISBLANK(FactSales[Product])
+			                && NOT ISBLANK([Total Revenue])
+			        ),
 			        [Total Revenue], DESC,
-			        DimProduct[Product], ASC
+			        FactSales[Product], ASC
 			    )
 			RETURN
 			    CONCATENATEX(
-			        TopItem,
-			        DimProduct[Product],
+			        TopProduct,
+			        FactSales[Product],
 			        ", "
 			    )
 		lineageTag: f613be4a-165b-4a49-8c4b-f4bedee26cdc
 
-	measure 'Top Brand' =
+	measure 'Top Brand by Revenue' =
 			
-			VAR TopBrandTable =
+			VAR TopBrand =
 			    TOPN(
 			        1,
-			        VALUES(DimProduct[Brand]),
+			        FILTER(
+			            VALUES(DimProduct[Brand]),
+			            NOT ISBLANK(DimProduct[Brand])
+			                && NOT ISBLANK([Total Revenue])
+			        ),
 			        [Total Revenue], DESC,
 			        DimProduct[Brand], ASC
 			    )
 			RETURN
 			    CONCATENATEX(
-			        TopBrandTable,
+			        TopBrand,
 			        DimProduct[Brand],
 			        ", "
 			    )
@@ -197,6 +206,253 @@ table FactSales
 			    )
 		lineageTag: d6bb9aa1-45fe-4e43-8c2f-d09658166db8
 
+	measure 'Avg Revenue per Rep' =
+			
+			DIVIDE(
+			    [Total Revenue],
+			    [Active Sales Reps],
+			    0
+			)
+		lineageTag: d9419006-ae09-4601-9084-ca12924ce392
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Rep Revenue Share' =
+			
+			VAR TopRepRevenue =
+			    MAXX(
+			        FILTER(
+			            VALUES(FactSales[Sales Rep.]),
+			            NOT ISBLANK(FactSales[Sales Rep.])
+			        ),
+			        [Total Revenue]
+			    )
+			VAR TeamRevenue =
+			    CALCULATE(
+			        [Total Revenue],
+			        REMOVEFILTERS(FactSales[Sales Rep.])
+			    )
+			RETURN
+			    DIVIDE(TopRepRevenue, TeamRevenue, 0)
+		lineageTag: ed413703-3943-4542-83cb-26ed177f4f88
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Rep Rank' =
+			
+			IF(
+			    ISINSCOPE(FactSales[Sales Rep.]),
+			    RANKX(
+			        ALLSELECTED(FactSales[Sales Rep.]),
+			        [Total Revenue],
+			        ,
+			        DESC,
+			        DENSE
+			    )
+			)
+		formatString: 0
+		lineageTag: 2b5788ae-ede4-46f4-adc8-d3bc3e3c71e3
+
+	measure 'Unique Products Sold' =
+			
+			DISTINCTCOUNTNOBLANK(FactSales[Product])
+		formatString: #,0
+		lineageTag: 5eba37b3-4d05-438b-9f01-523e62cb6294
+
+	measure 'Top Product by Units' =
+			
+			VAR TopProduct =
+			    TOPN(
+			        1,
+			        FILTER(
+			            VALUES(FactSales[Product]),
+			            NOT ISBLANK(FactSales[Product])
+			                && [Total Units Sold] > 0
+			        ),
+			        [Total Units Sold], DESC,
+			        FactSales[Product], ASC
+			    )
+			RETURN
+			    CONCATENATEX(
+			        TopProduct,
+			        FactSales[Product],
+			        ", "
+			    )
+		lineageTag: a357a660-0f2f-48d3-bdf6-cc42b5f8e6d5
+
+	measure 'Selected Product Metric' =
+			
+			SWITCH(
+			    SELECTEDVALUE(
+			        'Product Metric Selector'[Metric],
+			        "Revenue"
+			    ),
+			    "Revenue", [Total Revenue],
+			    "Units Sold", [Total Units Sold],
+			    [Total Revenue]
+			)
+		lineageTag: 56740375-9048-41de-9f1e-a2e99c160742
+
+		formatStringDefinition =
+				SWITCH(
+				    SELECTEDVALUE(
+				        'Product Metric Selector'[Metric],
+				        "Revenue"
+				    ),
+				    "Revenue", "$#,##0.00",
+				    "Units Sold", "#,##0",
+				    "$#,##0.00"
+				)
+
+	measure 'Product Performance Rank' =
+			
+			VAR RankingType =
+			    SELECTEDVALUE(
+			        'Product Ranking Type'[Ranking],
+			        "Top 5"
+			    )
+			VAR CurrentProduct =
+			    SELECTEDVALUE(FactSales[Product])
+			VAR CurrentMetric =
+			    [Selected Product Metric]
+			VAR ProductsWithSales =
+			    FILTER(
+			        ADDCOLUMNS(
+			            ALLSELECTED(FactSales[Product]),
+			            "@Metric", CALCULATE([Selected Product Metric]),
+			            "@Units", CALCULATE([Total Units Sold])
+			        ),
+			        NOT ISBLANK(FactSales[Product])
+			            && [@Units] > 0
+			            && NOT ISBLANK([@Metric])
+			    )
+			RETURN
+			    IF(
+			        NOT ISBLANK(CurrentProduct)
+			            && [Total Units Sold] > 0
+			            && NOT ISBLANK(CurrentMetric),
+			        1 +
+			        COUNTROWS(
+			            FILTER(
+			                ProductsWithSales,
+			                IF(
+			                    RankingType = "Bottom 5",
+			                    [@Metric] < CurrentMetric,
+			                    [@Metric] > CurrentMetric
+			                )
+			                ||
+			                (
+			                    [@Metric] = CurrentMetric
+			                    && FactSales[Product] < CurrentProduct
+			                )
+			            )
+			        )
+			    )
+		formatString: 0
+		lineageTag: eb20c711-1c6e-4c94-829d-d1acf71f6e4a
+
+	measure 'Product Ranking Visibility' =
+			
+			VAR ProductRank =
+			    [Product Performance Rank]
+			RETURN
+			    IF(
+			        NOT ISBLANK(ProductRank)
+			            && ProductRank <= 5,
+			        1,
+			        0
+			    )
+		formatString: 0
+		lineageTag: 3096e052-91b9-4be6-8c95-ffdb84e30783
+
+	measure 'Product Revenue Share' =
+			
+			DIVIDE(
+			    [Total Revenue],
+			    CALCULATE(
+			        [Total Revenue],
+			        ALLSELECTED(DimProduct)
+			    ),
+			    0
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 1eacc222-baf7-45f6-b0ab-9a9930fedd97
+
+	measure 'Average Revenue per Unit' =
+			
+			DIVIDE(
+			    [Total Revenue],
+			    [Total Units Sold],
+			    0
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: eaa2f80c-1997-4a6c-bc0f-88c34267b7d2
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Top Store by Avg Transaction' =
+			
+			VAR TopStoreTable =
+			    TOPN(
+			        1,
+			        FILTER(
+			            VALUES(FactSales[Store Location]),
+			            NOT ISBLANK(FactSales[Store Location]) &&
+			            NOT ISBLANK([Average Ticket])
+			        ),
+			        [Average Ticket], DESC,
+			        FactSales[Store Location], ASC
+			    )
+			RETURN
+			    CONCATENATEX(
+			        TopStoreTable,
+			        FactSales[Store Location],
+			        ", "
+			    )
+		lineageTag: 5b3bc1eb-20df-4db7-9892-76084867023a
+
+	measure 'Selected Store Metric' =
+			
+			SWITCH(
+			    SELECTEDVALUE(
+			        'Store Metric Selector'[Metric],
+			        "Revenue"
+			    ),
+			    "Revenue", [Total Revenue],
+			    "Units Sold", [Total Units Sold],
+			    "Avg. Transaction", [Average Ticket],
+			    [Total Revenue]
+			)
+		lineageTag: ea83b010-4a24-42a3-8556-2eb6cbfd5ad7
+
+		formatStringDefinition =
+				SWITCH(
+				    SELECTEDVALUE(
+				        'Store Metric Selector'[Metric],
+				        "Revenue"
+				    ),
+				    "Revenue", "$#,##0.00",
+				    "Units Sold", "#,##0",
+				    "Avg. Transaction", "$#,##0.00",
+				    "$#,##0.00"
+				)
+
+	measure 'Regional Revenue Share' =
+			
+			DIVIDE(
+			    [Total Revenue],
+			    CALCULATE(
+			        [Total Revenue],
+			        ALLSELECTED(
+			            FactSales[Region],
+			            FactSales[Store Location]
+			        )
+			    ),
+			    0
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: b5c4875d-872b-4794-9caf-99c577a8eee6
+
 	column 'Sales Rep.'
 		dataType: string
 		lineageTag: f3d4433e-f775-454a-a8cd-08bbab87b782
@@ -215,7 +471,7 @@ table FactSales
 
 	column Date
 		dataType: dateTime
-		formatString: Long Date
+		formatString: Short Date
 		lineageTag: a89a189b-3fd0-4429-bf72-64794831ba83
 		summarizeBy: none
 		sourceColumn: Date

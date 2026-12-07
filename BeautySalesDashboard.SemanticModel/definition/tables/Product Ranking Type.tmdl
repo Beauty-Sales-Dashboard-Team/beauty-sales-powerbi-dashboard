@@ -1,0 +1,36 @@
+table 'Product Ranking Type'
+	lineageTag: 0a9552a9-771a-4bf8-b5f1-13bf5c477c23
+
+	column Ranking
+		lineageTag: 7aa9d0df-8633-4bc5-9051-5eaef7d0a3be
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ranking]
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sort Order'
+		formatString: 0
+		lineageTag: 09f5cf21-4368-4be3-af19-268d844f3b28
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sort Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Product Ranking Type' = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Ranking", STRING,
+				    "Sort Order", INTEGER,
+				    {
+				        {"Top 5", 1},
+				        {"Bottom 5", 2}
+				    }
+				)
+
+	annotation PBI_Id = fb6ccaa04d3542aa85dcd76683bcf5a2
+

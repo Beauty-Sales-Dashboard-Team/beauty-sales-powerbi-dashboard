@@ -4,10 +4,10 @@
   "position": {
     "x": 91.914893617021278,
     "y": 793.677811550152,
-    "z": 37000,
+    "z": 31000,
     "height": 266.99088145896656,
     "width": 631.73252279635255,
-    "tabOrder": 37000
+    "tabOrder": 31000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -163,5 +163,6 @@
       }
     ],
     "drillFilterOtherVisuals": true
-  }
+  },
+  "isHidden": true
 }

@@ -18,6 +18,9 @@ ref table DimProduct
 ref table FactSales
 ref table 'Revenue Time Range'
 ref table 'Time Granularity  2'
+ref table 'Product Metric Selector'
+ref table 'Product Ranking Type'
+ref table 'Store Metric Selector'
 
 ref cultureInfo en-US
 

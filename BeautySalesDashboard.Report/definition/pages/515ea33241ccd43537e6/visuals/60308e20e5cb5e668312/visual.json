@@ -4,10 +4,10 @@
   "position": {
     "x": 1590,
     "y": 761.42857142857144,
-    "z": 46000,
+    "z": 40000,
     "height": 64.194528875379945,
     "width": 277.20364741641339,
-    "tabOrder": 46000
+    "tabOrder": 40000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -92,22 +92,5 @@
     },
     "drillFilterOtherVisuals": true
   },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "d7a16cd6cb556ec4b1a8",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "FactSales"
-              }
-            },
-            "Property": "Top Category"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
-  }
+  "isHidden": true
 }

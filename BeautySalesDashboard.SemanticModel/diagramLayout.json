@@ -72,6 +72,42 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1934,
+            "y": 84
+          },
+          "nodeIndex": "Product Metric Selector",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2218,
+            "y": 84
+          },
+          "nodeIndex": "Product Ranking Type",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2502,
+            "y": 84
+          },
+          "nodeIndex": "Store Metric Selector",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

@@ -1,8 +1,8 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "8bc21127e7c03d69b33c",
   "position": {
-    "x": 80,
+    "x": 64,
     "y": 176,
     "z": 11000,
     "height": 48,
@@ -21,7 +21,7 @@
                   {
                     "value": "Total Revenue",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
+                      "fontWeight": "bold",
                       "fontSize": "20pt"
                     }
                   }

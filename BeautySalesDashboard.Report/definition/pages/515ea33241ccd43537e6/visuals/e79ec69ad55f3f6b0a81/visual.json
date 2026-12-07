@@ -4,10 +4,10 @@
   "position": {
     "x": 1661.7629179331307,
     "y": 927.90273556231,
-    "z": 45000,
+    "z": 39000,
     "height": 109.42249240121581,
     "width": 164.86322188449847,
-    "tabOrder": 45000
+    "tabOrder": 39000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -84,5 +84,6 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  }
+  },
+  "isHidden": true
 }

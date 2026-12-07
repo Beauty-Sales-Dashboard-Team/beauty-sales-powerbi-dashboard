@@ -4,10 +4,10 @@
   "position": {
     "x": 48.145896656534951,
     "y": 525.22796352583589,
-    "z": 33000,
+    "z": 27000,
     "height": 194.04255319148936,
     "width": 675.50151975683889,
-    "tabOrder": 33000
+    "tabOrder": 27000
   },
   "visual": {
     "visualType": "lineChart",
@@ -157,5 +157,6 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  }
+  },
+  "isHidden": true
 }

@@ -1,0 +1,25 @@
+table 'Product Metric Selector'
+	lineageTag: 1bcc22e2-6fba-4174-910c-8e47060f23a3
+
+	column Metric
+		lineageTag: a984eeec-c019-4e32-9a63-6ea53c4369a3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Metric]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Product Metric Selector' = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Metric", STRING,
+				    {
+				        {"Revenue"},
+				        {"Units Sold"}
+				    }
+				)
+
+	annotation PBI_Id = 415623b313894a7d8ed5cd6222fa6aad
+

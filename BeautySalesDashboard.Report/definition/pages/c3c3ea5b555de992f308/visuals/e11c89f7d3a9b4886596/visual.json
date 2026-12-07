@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e11c89f7d3a9b4886596",
   "position": {
-    "x": 1376,
-    "y": 400,
-    "z": 29000,
+    "x": 48,
+    "y": 258,
+    "z": 10000,
     "height": 64,
-    "width": 176,
-    "tabOrder": 29000
+    "width": 240.00000000000003,
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,15 +19,31 @@
               {
                 "textRuns": [
                   {
-                    "value": "Top Product",
+                    "value": "Active Sales Reps",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "16pt"
+                      "fontWeight": "bold",
+                      "fontSize": "20pt",
+                      "color": "#333333"
                     }
                   }
                 ]
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]

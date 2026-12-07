@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "87c02b924e95f27bbbed",
   "position": {
-    "x": 1104,
+    "x": 1072,
     "y": 784,
     "z": 21000,
     "height": 64,
-    "width": 256,
+    "width": 304,
     "tabOrder": 17000
   },
   "visual": {
@@ -19,15 +19,30 @@
               {
                 "textRuns": [
                   {
-                    "value": "Sales By Category",
+                    "value": "Revenue by Category",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "18pt"
+                      "fontWeight": "bold",
+                      "fontSize": "20pt"
                     }
                   }
                 ]
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]

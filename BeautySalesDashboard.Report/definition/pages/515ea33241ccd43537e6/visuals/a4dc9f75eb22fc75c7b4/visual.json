@@ -4,10 +4,10 @@
   "position": {
     "x": 1552.1674876847289,
     "y": 559.95073891625611,
-    "z": 30000,
+    "z": 24000,
     "height": 64,
     "width": 176,
-    "tabOrder": 30000
+    "tabOrder": 24000
   },
   "visual": {
     "visualType": "textbox",
@@ -33,5 +33,6 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  }
+  },
+  "isHidden": true
 }

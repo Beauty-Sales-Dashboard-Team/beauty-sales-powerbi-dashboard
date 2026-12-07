@@ -4,10 +4,10 @@
   "position": {
     "x": 1568.3890577507598,
     "y": 437.68996960486322,
-    "z": 43000,
+    "z": 37000,
     "height": 87.537993920972639,
     "width": 319.51367781155017,
-    "tabOrder": 43000
+    "tabOrder": 37000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -286,5 +286,6 @@
       }
     ],
     "filterSortOrder": "Custom"
-  }
+  },
+  "isHidden": true
 }

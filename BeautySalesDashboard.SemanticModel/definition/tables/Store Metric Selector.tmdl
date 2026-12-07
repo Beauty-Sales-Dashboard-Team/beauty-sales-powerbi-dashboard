@@ -1,0 +1,37 @@
+table 'Store Metric Selector'
+	lineageTag: d2548e14-0c2b-4bd2-b727-b927df01d53a
+
+	column Metric
+		lineageTag: 8cc9f4cc-5f42-467a-b039-167478f39931
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Metric]
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sort Order'
+		formatString: 0
+		lineageTag: 6af4fff6-06d2-4133-81cf-4587ddfa5ea8
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sort Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Store Metric Selector' = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Metric", STRING,
+				    "Sort Order", INTEGER,
+				    {
+				        {"Revenue", 1},
+				        {"Units Sold", 2},
+				        {"Avg. Transaction", 3}
+				    }
+				)
+
+	annotation PBI_Id = 4464f6b24ccd438992a8937a13750bb3
+
